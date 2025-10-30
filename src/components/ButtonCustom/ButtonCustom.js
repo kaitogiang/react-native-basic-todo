@@ -4,7 +4,7 @@ import AddIcon from '../../assets/icon/create_todo_icon.svg';
 
 const ButtonCustom = () => {
   return (
-    <TouchableHighlight>
+    <TouchableHighlight onPress={() => {}}>
       <View style={styles.roundedContainer}>
         <View style={styles.buttonRow}>
           <AddIcon />
