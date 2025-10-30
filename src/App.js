@@ -10,6 +10,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import TodoItem from './components/TodoItem/TodoItem';
+import ButtonCustom from './components/ButtonCustom/ButtonCustom';
 
 export default function App() {
   const [todos, setTodos] = useState([]);
@@ -47,6 +48,7 @@ export default function App() {
           <TodoItem title={item.text} onPress={console.log('Press the item')} />
         )}
       />
+      <ButtonCustom />
     </SafeAreaView>
   );
 }
