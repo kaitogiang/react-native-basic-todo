@@ -3,4 +3,5 @@ export const Colors = {
   deepPurple: '#242443',
   white: '#FFFFFF',
   electricIndigo: '#7A12FF',
+  slateBlue: '#777E99',
 };
