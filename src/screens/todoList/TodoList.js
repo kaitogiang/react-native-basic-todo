@@ -14,6 +14,7 @@ import ButtonCustom from '../../components/ButtonCustom/ButtonCustom';
 import AddIcon from '../../assets/icon/create_todo_icon.svg';
 import TodoItem from '../../components/TodoItem/TodoItem';
 import CustomModal from '../../components/CustomModal/CustomModal';
+import EmptyList from '../../components/EmptyList/EmptyList';
 
 export default function App() {
   const [todos, setTodos] = useState([]);
@@ -34,16 +35,7 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>Todo List</Text>
-      <View style={styles.inputRow}>
-        <TextInput
-          style={styles.input}
-          placeholder="Enter a todo"
-          onChangeText={setText}
-          defaultValue={text}
-        />
-        <Button title="Add" onPress={addTodo} />
-      </View>
+      <Text style={styles.title}>My Todo</Text>
 
       <FlatList
         data={todos}
@@ -51,6 +43,7 @@ export default function App() {
         renderItem={({item}) => (
           <TodoItem title={item.text} onPress={console.log('Press the item')} />
         )}
+        ListEmptyComponent={<EmptyList />}
       />
       <ButtonCustom onPress={() => setShowModal(true)}>
         <AddIcon />
