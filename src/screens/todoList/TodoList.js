@@ -13,10 +13,12 @@ import {
 import ButtonCustom from '../../components/ButtonCustom/ButtonCustom';
 import AddIcon from '../../assets/icon/create_todo_icon.svg';
 import TodoItem from '../../components/TodoItem/TodoItem';
+import CustomModal from '../../components/CustomModal/CustomModal';
 
 export default function App() {
   const [todos, setTodos] = useState([]);
   const [text, setText] = useState('');
+  const [isShowModal, setShowModal] = useState(false);
 
   const addTodo = () => {
     if (text.trim()) {
@@ -50,18 +52,44 @@ export default function App() {
           <TodoItem title={item.text} onPress={console.log('Press the item')} />
         )}
       />
-      <ButtonCustom onPress={() => console.log('Print the button')}>
+      <ButtonCustom onPress={() => setShowModal(true)}>
         <AddIcon />
         <Text style={[styles.textCenter, styles.whiteText]}>
           Create new task
         </Text>
       </ButtonCustom>
+      {/* Modal to add the new todo */}
+      <CustomModal
+        title={'Create new task'}
+        isShowModal={isShowModal}
+        onClose={() => setShowModal(false)}>
+        <View style={styles.inputFieldContainer}>
+          <TextInput style={styles.inputField} placeholder="Enter your title" />
+          <View style={styles.buttonRow}>
+            <ButtonCustom
+              isOutline={true}
+              style={{flex: 1}}
+              onPress={() => setShowModal(false)}>
+              <Text>Cancel</Text>
+            </ButtonCustom>
+            <ButtonCustom
+              style={{flex: 1}}
+              onPress={() => console.log('Add todo')}>
+              <Text>Add</Text>
+            </ButtonCustom>
+          </View>
+        </View>
+      </CustomModal>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {flex: 1, padding: 24, backgroundColor: Colors.midnightBlue},
+  container: {
+    flex: 1, //Use flex: 1 to expand the rest of space
+    padding: 24,
+    backgroundColor: Colors.midnightBlue,
+  },
   title: {fontSize: 32, fontWeight: 'bold', marginBottom: 16},
   inputRow: {flexDirection: 'row', marginBottom: 16},
   input: {
@@ -82,5 +110,22 @@ const styles = StyleSheet.create({
   whiteText: {
     color: Colors.white,
     fontSize: 16,
+  },
+  inputFieldContainer: {
+    flex: 1,
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+  },
+  inputField: {
+    borderBottomColor: Colors.white,
+    borderBottomWidth: 1,
+    fontSize: 20,
+    color: Colors.white,
+  },
+  buttonRow: {
+    display: 'flex',
+    flexDirection: 'row',
+    gap: 10,
+    height: 50,
   },
 });

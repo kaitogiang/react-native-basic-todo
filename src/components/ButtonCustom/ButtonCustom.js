@@ -1,10 +1,10 @@
 import {StyleSheet, TouchableHighlight, View} from 'react-native';
 import {Colors} from '../../theme/Variable';
 
-const ButtonCustom = ({onPress, children}) => {
+const ButtonCustom = ({onPress, children, isOutline = false, style}) => {
   return (
-    <TouchableHighlight onPress={onPress}>
-      <View style={styles.roundedContainer}>
+    <TouchableHighlight onPress={onPress} style={style}>
+      <View style={[styles.roundedContainer, isOutline && styles.outline]}>
         <View style={styles.buttonRow}>{children}</View>
       </View>
     </TouchableHighlight>
@@ -13,8 +13,7 @@ const ButtonCustom = ({onPress, children}) => {
 
 const styles = StyleSheet.create({
   roundedContainer: {
-    margin: 'auto',
-    width: 'auto',
+    // width: '100%',
     height: 50,
     borderRadius: 8,
     textAlign: 'center',
@@ -35,6 +34,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     gap: 5,
+  },
+  outline: {
+    backgroundColor: Colors.darkNavy,
+    borderColor: Colors.electricIndigo,
+    borderWidth: 1,
   },
 });
 
