@@ -1,15 +1,11 @@
-import {StyleSheet, Text, TouchableHighlight, View} from 'react-native';
+import {StyleSheet, TouchableHighlight, View} from 'react-native';
 import {Colors} from '../../theme/Variable';
-import AddIcon from '../../assets/icon/create_todo_icon.svg';
 
-const ButtonCustom = () => {
+const ButtonCustom = ({onPress, children}) => {
   return (
-    <TouchableHighlight onPress={() => {}}>
+    <TouchableHighlight onPress={onPress}>
       <View style={styles.roundedContainer}>
-        <View style={styles.buttonRow}>
-          <AddIcon />
-          <Text style={styles.textCenter}>Create new task</Text>
-        </View>
+        <View style={styles.buttonRow}>{children}</View>
       </View>
     </TouchableHighlight>
   );
